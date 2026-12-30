@@ -5,7 +5,7 @@ Court métrage pédagogique basé sur le chapitre 2 « Agents intelligents et r�
 - Durée : 247.4 secondes
 - Format : 1280 × 720, 24 images par seconde, H.264
 - Voix off : français, fr-FR-DeniseNeural
-- Sous-titres : piste française intégrée et fichier SRT
+- Sous-titres : fichier SRT français séparé
 - Raccords : transitions entre scènes avec silence, sans coupure en milieu de phrase
 
 ## Découpage

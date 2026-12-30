@@ -2,8 +2,8 @@
 
 ## Livrables
 
-- `Phoenix_Agents_HD.mp4` : vidéo finale de 4 min 07 s, 1280 × 720 à 24 im/s, H.264 et AAC.
-- `Phoenix_Agents_HD.srt` : sous-titres français.
+- `Phoenix_Agents_HD.mp4` : vidéo finale de 4 min 07 s, 1280 × 720 à 24 im/s, H.264 et AAC 48 kHz stéréo, au format MP4 courant et sans piste de sous-titres intégrée.
+- `Phoenix_Agents_HD.srt` : sous-titres français séparés.
 - `scenario.md` : découpage, durées et texte intégral de la voix off.
 - `scenes.json` : source des neuf scènes.
 - `generate_video.py` : génération des animations, de la voix off et du montage.
@@ -34,6 +34,6 @@ La synthèse vocale `fr-FR-DeniseNeural` utilise le service Edge TTS et nécessi
 ## Vérifications effectuées
 
 - Décodage complet du MP4 sans erreur.
-- Flux vidéo 1280 × 720, audio AAC et piste de sous-titres français.
+- Flux vidéo 1280 × 720 et audio AAC 48 kHz stéréo ; sous-titres fournis séparément en SRT.
 - Huit raccords vérifiés avec un niveau RMS nul sur une fenêtre de 0,4 s centrée sur chaque transition.
-- Niveau audio moyen de -20,9 dB et crête de -2,8 dB.
+- Niveau audio moyen de -21,0 dB et crête de -2,7 dB.

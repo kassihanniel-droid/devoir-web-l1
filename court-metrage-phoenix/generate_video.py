@@ -578,11 +578,12 @@ async def main():
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", str(joined)], check=True)
     final = ROOT / "Phoenix_Agents_HD.mp4"
     subprocess.run([
-        FFMPEG, "-y", "-loglevel", "error", "-i", str(joined), "-i", str(ROOT / "Phoenix_Agents_HD.srt"),
-        "-map", "0:v:0", "-map", "0:a:0", "-map", "1:0", "-c:v", "copy", "-c:a", "copy", "-c:s", "mov_text",
+        FFMPEG, "-y", "-loglevel", "error", "-i", str(joined),
+        "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy",
+        "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "128k", "-af", "volume=3dB",
         "-metadata", "title=Phoenix — Trouver son chemin avec les agents intelligents",
         "-metadata", "artist=Court métrage pédagogique",
-        "-metadata:s:s:0", "language=fra", "-disposition:s:0", "0", "-movflags", "+faststart", str(final),
+        "-movflags", "+faststart", str(final),
     ], check=True)
     print(f"Vidéo finale : {final}", flush=True)
     print(f"Durée totale : {offset:.1f} s", flush=True)
