@@ -90,7 +90,7 @@ def render_scene(entry, index, audio, duration):
     command = [
         FFMPEG, "-y", "-loglevel", "error", "-i", str(page), "-i", str(audio),
         "-vf", video_filter, "-af", "adelay=600:all=1,apad=pad_dur=3", "-t", f"{duration:.3f}",
-        "-c:v", "libx264", "-preset", "veryfast", "-tune", "animation", "-crf", "23",
+        "-c:v", "libx264", "-preset", "veryfast", "-tune", "animation", "-crf", "26",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(output),
     ]
     subprocess.run(command, check=True)
