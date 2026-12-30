@@ -1,0 +1,643 @@
+1
+00:00:00,600 --> 00:00:06,186
+Bienvenue dans ce court métrage complet consacré à l’initiation à l’intelligence artificielle.
+
+2
+00:00:06,186 --> 00:00:18,290
+Nous traitons le chapitre deux, agents intelligents et résolution de problèmes, présenté par le Dr N’Golo Konaté, maître-assistant CAMES à l’UFHB, pour la licence un d’informatique.
+
+3
+00:00:20,290 --> 00:00:29,035
+À la fin de ce chapitre, vous serez capable de décrire un agent par ses capteurs, ses actionneurs, son environnement et son but.
+
+4
+00:00:29,035 --> 00:00:39,300
+Vous saurez formuler un problème avec cinq éléments, dérouler BFS et DFS sur un petit graphe, comparer ces deux explorations et expliquer simplement ce qu’est une heuristique.
+
+5
+00:00:41,300 --> 00:00:48,118
+La séance dure deux heures, avec une heure de cours et une heure de travaux dirigés.
+
+6
+00:00:48,118 --> 00:00:58,345
+Nous reviendrons sur le chapitre un, puis nous verrons le problème de départ, l’agent intelligent, la formulation d’un problème, BFS et DFS, enfin l’heuristique.
+
+7
+00:00:58,345 --> 00:01:02,180
+Les travaux dirigés comprendront trois exercices et une synthèse.
+
+8
+00:01:04,180 --> 00:01:11,278
+Rappelons qu’une IA est une branche de l’informatique qui conçoit des systèmes réalisant des tâches demandant de l’intelligence.
+
+9
+00:01:11,278 --> 00:01:16,010
+Nous retenons qu’une IA choisit la meilleure action pour atteindre un but.
+
+10
+00:01:16,010 --> 00:01:20,348
+Elle peut suivre des règles écrites ou apprendre à partir d’exemples.
+
+11
+00:01:20,348 --> 00:01:23,108
+Les IA actuelles sont faibles et spécialisées.
+
+12
+00:01:23,108 --> 00:01:27,840
+Restons dans l’IA symbolique pour chercher la suite d’actions menant au but.
+
+13
+00:01:29,840 --> 00:01:37,696
+De nombreux problèmes ramènent à une même question : quelle suite d’actions mène du départ au but ?
+
+14
+00:01:37,696 --> 00:01:43,369
+Sortir d’un labyrinthe, gagner aux échecs ou aller d’une ville à une autre.
+
+15
+00:01:43,369 --> 00:01:46,861
+En 1956, Logic Theorist explore les étapes possibles.
+
+16
+00:01:46,861 --> 00:01:51,225
+En 1957, General Problem Solver vise tout problème bien décrit.
+
+17
+00:01:51,225 --> 00:01:56,899
+En 1959, Dijkstra et Moore traitent les plus courts chemins et les labyrinthes.
+
+18
+00:01:56,899 --> 00:02:00,390
+En 1968, A étoile guide le robot Shakey.
+
+19
+00:02:02,390 --> 00:02:03,666
+Deux approches s’opposent.
+
+20
+00:02:03,666 --> 00:02:10,473
+L’exploration aveugle essaie les possibilités dans un ordre fixé, sans savoir où se trouve le but.
+
+21
+00:02:10,473 --> 00:02:14,727
+Elle finit par trouver, mais explore souvent des choses inutiles.
+
+22
+00:02:14,727 --> 00:02:20,683
+L’exploration guidée utilise une heuristique, un indice qui suggère les possibilités les plus prometteuses.
+
+23
+00:02:20,683 --> 00:02:27,490
+Chercher vos clés illustre la différence : fouiller toutes les pièces ou commencer par l’endroit habituel.
+
+24
+00:02:29,490 --> 00:02:36,026
+Un agent est une entité qui perçoit son environnement et agit sur lui pour atteindre un but.
+
+25
+00:02:36,026 --> 00:02:44,483
+Sa boucle comprend trois temps : percevoir avec ses capteurs, décider de l’action qui rapproche du but, puis agir avec ses actionneurs.
+
+26
+00:02:44,483 --> 00:02:47,174
+L’action modifie l’environnement et la boucle recommence.
+
+27
+00:02:47,174 --> 00:02:53,710
+Un chauffeur de taxi regarde la route, choisit de tourner, tourne le volant, puis regarde de nouveau.
+
+28
+00:02:55,710 --> 00:02:59,302
+Pour décrire un agent, posez toujours quatre questions.
+
+29
+00:02:59,302 --> 00:03:01,996
+Avec quoi perçoit-il, ses capteurs ?
+
+30
+00:03:01,996 --> 00:03:04,691
+Avec quoi agit-il, ses actionneurs ?
+
+31
+00:03:04,691 --> 00:03:06,936
+Dans quel environnement évolue-t-il ?
+
+32
+00:03:06,936 --> 00:03:09,630
+Quel but cherche-t-il à obtenir ?
+
+33
+00:03:09,630 --> 00:03:20,407
+Le robot aspirateur détecte les obstacles et la poussière, utilise ses roues et son aspiration, évolue dans les pièces et veut un sol propre.
+
+34
+00:03:20,407 --> 00:03:23,550
+Un logiciel peut aussi être un agent.
+
+35
+00:03:25,550 --> 00:03:28,659
+Trois agents différents utilisent les mêmes quatre éléments.
+
+36
+00:03:28,659 --> 00:03:35,654
+L’application de navigation perçoit le GPS et le trafic, affiche un itinéraire et veut arriver au plus vite.
+
+37
+00:03:35,654 --> 00:03:40,317
+Le programme d’échecs observe les pièces, joue un coup et veut gagner.
+
+38
+00:03:40,317 --> 00:03:47,700
+Le filtre anti-spam analyse les messages, les classe et cherche à ne perdre ni spam visible ni bon message.
+
+39
+00:03:49,700 --> 00:03:56,932
+Un agent réflexe applique une règle de type si je perçois ceci, alors je fais cela, sans examiner les conséquences.
+
+40
+00:03:56,932 --> 00:04:02,356
+Un agent à but imagine plusieurs suites d’actions et choisit celle qui atteint le but.
+
+41
+00:04:02,356 --> 00:04:09,587
+Il est rationnel s’il choisit l’action qui le rapproche le plus de son but, compte tenu de ce qu’il perçoit.
+
+42
+00:04:09,587 --> 00:04:12,480
+Réfléchissez maintenant à un feu tricolore à minuterie.
+
+43
+00:04:14,480 --> 00:04:17,636
+Une machine ne comprend pas simplement va à l’amphi.
+
+44
+00:04:17,636 --> 00:04:29,908
+Il faut formuler le problème avec cinq éléments : l’état, une photo du problème ; l’état initial, le départ ; les actions possibles ; le test de but ; et le coût de chaque action.
+
+45
+00:04:29,908 --> 00:04:34,816
+Aller de la maison à l’amphi permet de marcher ou de prendre un gbaka.
+
+46
+00:04:34,816 --> 00:04:36,920
+Une solution est une suite d’actions.
+
+47
+00:04:38,920 --> 00:04:44,680
+Dans le graphe des communes d’Abidjan, chaque boîte est un sommet et chaque trait une arête.
+
+48
+00:04:44,680 --> 00:04:54,400
+L’état est la commune où l’on se trouve, l’état initial Yopougon, les actions mènent à une commune voisine, le but est Treichville et chaque trajet coûte un.
+
+49
+00:04:54,400 --> 00:04:58,360
+Ce graphe est volontairement simplifié et servira pendant toute la séance.
+
+50
+00:05:00,360 --> 00:05:03,918
+Le taquin contient huit tuiles numérotées et une case vide.
+
+51
+00:05:03,918 --> 00:05:15,659
+L’état est une disposition des tuiles, l’état initial est mélangé, une action glisse une tuile voisine dans la case vide, le but est l’ordre de un à huit et chaque déplacement coûte un.
+
+52
+00:05:15,659 --> 00:05:20,640
+Ici, deux actions suffisent : le cinq monte, puis le huit glisse à gauche.
+
+53
+00:05:22,640 --> 00:05:26,417
+L’espace des états contient toutes les situations atteignables depuis le départ.
+
+54
+00:05:26,417 --> 00:05:31,911
+On le dessine comme un graphe : un sommet par état et une arête par action.
+
+55
+00:05:31,911 --> 00:05:39,122
+Le trajet utilise dix états, mais le taquin trois fois trois en compte cent quatre-vingt et un mille quatre cent quarante.
+
+56
+00:05:39,122 --> 00:05:45,990
+Résoudre, c’est chercher un chemin vers un état but ; la meilleure solution a le coût total le plus faible.
+
+57
+00:05:47,990 --> 00:05:52,643
+Pendant l'exploration, la machine retient les états découverts mais pas traités.
+
+58
+00:05:52,643 --> 00:05:58,142
+La file est premier entré, premier sorti, comme une file d’attente au guichet.
+
+59
+00:05:58,142 --> 00:06:02,796
+La pile est dernier entré, premier sorti, comme une pile d’assiettes.
+
+60
+00:06:02,796 --> 00:06:10,410
+Ce choix change tout : avec une file, on obtient BFS ; avec une pile, on obtient DFS.
+
+61
+00:06:12,410 --> 00:06:16,859
+BFS explore niveau par niveau, comme les ronds dans l’eau autour d’un caillou.
+
+62
+00:06:16,859 --> 00:06:25,416
+On met le départ dans la file, on retire la première commune pour la traiter, puis on ajoute à la fin ses voisins jamais vus.
+
+63
+00:06:25,416 --> 00:06:27,812
+Si le but est découvert, c’est gagné.
+
+64
+00:06:27,812 --> 00:06:33,630
+Les voisins sont examinés par ordre alphabétique et une commune déjà vue n’est jamais ajoutée deux fois.
+
+65
+00:06:35,630 --> 00:06:38,132
+Au départ, la file contient Yopougon.
+
+66
+00:06:38,132 --> 00:06:42,302
+On traite Yopougon et on ajoute son seul voisin, Attécoubé.
+
+67
+00:06:42,302 --> 00:06:48,973
+On traite ensuite Attécoubé : Adjamé est nouveau, Yopougon est déjà vue et n’est pas rajoutée.
+
+68
+00:06:48,973 --> 00:06:51,058
+La file contient donc Adjamé.
+
+69
+00:06:51,058 --> 00:06:57,730
+En vert sont les communes traitées, en orange celles qui attendent, en blanc celles non découvertes.
+
+70
+00:06:59,730 --> 00:07:01,174
+On traite Adjamé.
+
+71
+00:07:01,174 --> 00:07:05,026
+Ses voisins sont Abobo, Attécoubé, Cocody et Plateau.
+
+72
+00:07:05,026 --> 00:07:11,766
+Attécoubé est déjà vue ; Abobo, Cocody et Plateau sont ajoutées dans l’ordre alphabétique.
+
+73
+00:07:11,766 --> 00:07:14,654
+La file contient Abobo, Cocody, Plateau.
+
+74
+00:07:14,654 --> 00:07:23,320
+BFS traitera ces trois communes avant d’aller plus loin, car elles sont toutes à trois trajets de Yopougon.
+
+75
+00:07:25,320 --> 00:07:29,929
+On traite Abobo : son seul voisin, Adjamé, est déjà vu.
+
+76
+00:07:29,929 --> 00:07:34,119
+Abobo est une impasse et la file devient Cocody, Plateau.
+
+77
+00:07:34,119 --> 00:07:40,404
+On traite ensuite Cocody : Marcory est nouvelle et rejoint la fin de la file.
+
+78
+00:07:40,404 --> 00:07:43,756
+Elle passera après Plateau, qui attendait avant elle.
+
+79
+00:07:43,756 --> 00:07:46,270
+La file respecte donc l’ordre d’arrivée.
+
+80
+00:07:48,270 --> 00:07:52,951
+On traite Plateau et on découvre Treichville, qui est le but.
+
+81
+00:07:52,951 --> 00:08:04,016
+Pour retrouver le chemin, on remonte les communes qui ont découvert leurs successeurs : Treichville par Plateau, Plateau par Adjamé, Adjamé par Attécoubé, Attécoubé par Yopougon.
+
+82
+00:08:04,016 --> 00:08:06,144
+Le chemin fait quatre trajets.
+
+83
+00:08:06,144 --> 00:08:10,400
+BFS garantit toujours le plus court chemin en nombre d’actions.
+
+84
+00:08:12,400 --> 00:08:20,837
+DFS fait l’inverse de BFS : il s’enfonce le plus loin possible sur un chemin et revient en arrière seulement lorsqu’il est bloqué.
+
+85
+00:08:20,837 --> 00:08:28,541
+On marque la commune vue, on avance vers le premier voisin jamais vu, et si aucun n’existe, on revient d’une commune.
+
+86
+00:08:28,541 --> 00:08:34,410
+Le chemin en cours est rangé dans une pile : avancer empile, revenir en arrière dépile.
+
+87
+00:08:36,410 --> 00:08:40,087
+DFS part de Yopougon, puis Attécoubé et Adjamé.
+
+88
+00:08:40,087 --> 00:08:44,223
+À Adjamé, le premier voisin jamais vu est Abobo.
+
+89
+00:08:44,223 --> 00:08:48,360
+Abobo n’a pas d’autre voisin : c’est une impasse.
+
+90
+00:08:48,360 --> 00:08:52,497
+La pile contient Yopougon, Attécoubé, Adjamé, Abobo au sommet.
+
+91
+00:08:52,497 --> 00:09:00,310
+DFS s’éloigne du but sans le savoir, car il n’a aucune idée de la position de Treichville.
+
+92
+00:09:02,310 --> 00:09:10,526
+On revient à Adjamé en dépilant Abobo, puis on va à Cocody, Marcory, Koumassi et Port-Bouët, une nouvelle impasse.
+
+93
+00:09:10,526 --> 00:09:16,579
+À Marcory, Treichville était juste à côté, mais Koumassi vient avant Treichville dans l’alphabet.
+
+94
+00:09:16,579 --> 00:09:21,336
+DFS suit sa règle sans regarder où se trouve le but.
+
+95
+00:09:21,336 --> 00:09:23,930
+La pile contient alors sept communes.
+
+96
+00:09:25,930 --> 00:09:30,102
+On revient de Port-Bouët à Koumassi, puis à Marcory.
+
+97
+00:09:30,102 --> 00:09:35,664
+Le dernier voisin jamais vu est Treichville : le but est atteint.
+
+98
+00:09:35,664 --> 00:09:43,080
+Le chemin contenu dans la pile est Yopougon, Attécoubé, Adjamé, Cocody, Marcory, Treichville, soit cinq trajets.
+
+99
+00:09:43,080 --> 00:09:44,934
+BFS en trouve quatre.
+
+100
+00:09:44,934 --> 00:09:50,960
+DFS trouve un chemin, pas le plus court, mais utilise peu de mémoire.
+
+101
+00:09:52,960 --> 00:09:54,119
+Comparons les deux.
+
+102
+00:09:54,119 --> 00:10:02,617
+BFS utilise une file, explore niveau par niveau, trouve ici quatre trajets, garantit le plus court chemin et demande beaucoup de mémoire.
+
+103
+00:10:02,617 --> 00:10:11,502
+DFS utilise une pile, suit un chemin jusqu’au bout, trouve cinq trajets, ne garantit pas le plus court et utilise peu de mémoire.
+
+104
+00:10:11,502 --> 00:10:16,910
+Dans les deux cas, oublier de marquer les états vus fait tourner en rond.
+
+105
+00:10:18,910 --> 00:10:24,294
+BFS et DFS passent bien sur dix communes, mais le nombre d’états grandit très vite.
+
+106
+00:10:24,294 --> 00:10:36,855
+Le taquin trois fois trois en a cent quatre-vingt et un mille quatre cent quarante, le taquin quatre fois quatre environ dix mille milliards, et les échecs plus de possibilités que d’atomes dans l’univers observable.
+
+107
+00:10:36,855 --> 00:10:41,880
+Même un ordinateur rapide ne peut pas tout essayer : il faut guider l’exploration.
+
+108
+00:10:43,880 --> 00:10:48,695
+Une heuristique estime rapidement la distance qui sépare un état du but.
+
+109
+00:10:48,695 --> 00:10:53,510
+Ce n’est pas la vraie distance, mais un indice facile à calculer.
+
+110
+00:10:53,510 --> 00:10:58,726
+La distance à vol d’oiseau entre Adjamé et Treichville suggère une direction probable.
+
+111
+00:10:58,726 --> 00:11:03,140
+Au taquin, compter les tuiles mal placées donne une autre heuristique.
+
+112
+00:11:03,140 --> 00:11:05,949
+Elle ne garantit pas la bonne direction.
+
+113
+00:11:05,949 --> 00:11:09,560
+A étoile combine le coût parcouru et cette estimation.
+
+114
+00:11:11,560 --> 00:11:12,839
+Retenez six points.
+
+115
+00:11:12,839 --> 00:11:17,102
+Un agent perçoit, décide et agit pour atteindre un but.
+
+116
+00:11:17,102 --> 00:11:20,085
+Un problème se formule avec cinq éléments.
+
+117
+00:11:20,085 --> 00:11:24,348
+Résoudre, c’est chercher un chemin dans le graphe des états.
+
+118
+00:11:24,348 --> 00:11:28,611
+BFS utilise une file et garantit le plus court chemin.
+
+119
+00:11:28,611 --> 00:11:32,447
+DFS utilise une pile et utilise peu de mémoire.
+
+120
+00:11:32,447 --> 00:11:36,710
+Une heuristique guide l’exploration quand les possibilités sont trop nombreuses.
+
+121
+00:11:38,710 --> 00:11:44,285
+Les travaux dirigés durent une heure et se font en binôme sur papier quadrillé.
+
+122
+00:11:44,285 --> 00:11:51,454
+Prévoyez vingt minutes pour chaque premier exercice, vingt pour le deuxième et quinze pour le troisième, correction comprise.
+
+123
+00:11:51,454 --> 00:11:52,649
+Cherchez d’abord seuls.
+
+124
+00:11:52,649 --> 00:12:01,410
+Ne revisitez jamais un état vu, respectez l’ordre indiqué et notez la file pour BFS ou le chemin en cours pour DFS.
+
+125
+00:12:03,410 --> 00:12:08,843
+Exercice un : un agent se trouve sur la case D et veut atteindre A.
+
+126
+00:12:08,843 --> 00:12:15,000
+Il se déplace d’une case à la fois sans traverser les murs ni sortir de la grille.
+
+127
+00:12:15,000 --> 00:12:24,055
+Formula le problème avec les cinq éléments, déroule BFS et DFS en numérotant les cases, puis compare les chemins et le nombre de cases explorées.
+
+128
+00:12:24,055 --> 00:12:26,590
+Les déplacements essaient haut, droite, bas, gauche.
+
+129
+00:12:28,590 --> 00:12:30,201
+Correction de l’exercice un.
+
+130
+00:12:30,201 --> 00:12:40,272
+L’état est la case occupée, le départ D, les actions vont vers une case libre voisine, le but est A et chaque déplacement coûte un.
+
+131
+00:12:40,272 --> 00:12:44,702
+BFS et DFS trouvent ici le même chemin de six déplacements.
+
+132
+00:12:44,702 --> 00:12:51,148
+BFS traite neuf cases avant de découvrir A ; DFS en visite dix, dont deux impasses.
+
+133
+00:12:51,148 --> 00:12:54,370
+Seul BFS garantit que six est le minimum.
+
+134
+00:12:56,370 --> 00:13:01,050
+Exercice deux : partez de l’état initial du taquin et atteignez l’état but.
+
+135
+00:13:01,050 --> 00:13:12,570
+Formula le problème avec les cinq éléments, dessinez les deux premiers niveaux de l’arbre d’exploration sans redessiner un état vu, comptez les états à chaque niveau et indiquez si le but apparaît.
+
+136
+00:13:12,570 --> 00:13:16,890
+Quelle exploration est sûre de trouver la solution la plus courte ?
+
+137
+00:13:16,890 --> 00:13:18,690
+Repérez d’abord la case vide.
+
+138
+00:13:20,690 --> 00:13:22,162
+Correction de l’exercice deux.
+
+139
+00:13:22,162 --> 00:13:28,788
+Au niveau un, deux tuiles, le deux et le trois, peuvent bouger : il y a deux états.
+
+140
+00:13:28,788 --> 00:13:37,254
+Au niveau deux, chaque branche donne deux états nouveaux après avoir exclu le retour à l’état initial : il y en a quatre.
+
+141
+00:13:37,254 --> 00:13:43,143
+Le but apparaît au niveau deux avec deux déplacements, le trois monte puis le six monte.
+
+142
+00:13:43,143 --> 00:13:45,720
+BFS garantit cette solution la plus courte.
+
+143
+00:13:47,720 --> 00:13:53,808
+Exercice trois : reprenez le graphe des communes, mais partez de Port-Bouët pour atteindre Abobo.
+
+144
+00:13:53,808 --> 00:13:59,085
+Déroulez BFS en donnant la file à chaque étape et le chemin trouvé.
+
+145
+00:13:59,085 --> 00:14:02,738
+Déroulez DFS en donnant le chemin et les impasses.
+
+146
+00:14:02,738 --> 00:14:04,362
+Comparez les deux résultats.
+
+147
+00:14:04,362 --> 00:14:10,450
+Les voisins sont examinés par ordre alphabétique et une commune déjà vue n’est jamais revisitée.
+
+148
+00:14:12,450 --> 00:14:14,498
+Correction de l’exercice trois.
+
+149
+00:14:14,498 --> 00:14:20,643
+BFS traite Port-Bouët, Koumassi, Marcory, Cocody, Treichville, puis Adjamé, qui découvre Abobo.
+
+150
+00:14:20,643 --> 00:14:27,811
+DFS avance directement de Port-Bouët à Koumassi, Marcory, Cocody, Adjamé et Abobo, sans impasse.
+
+151
+00:14:27,811 --> 00:14:32,419
+Les deux trouvent le même chemin de cinq trajets.
+
+152
+00:14:32,419 --> 00:14:40,100
+DFS y trouve le plus court par chance, ce qui ne contredit pas le cours.
+
+153
+00:14:42,100 --> 00:14:43,704
+Vérifiez maintenant vos acquis.
+
+154
+00:14:43,704 --> 00:14:50,120
+Citez les quatre éléments qui décrivent un agent et les cinq de la formulation d’un problème.
+
+155
+00:14:50,120 --> 00:14:52,927
+Quelle structure BFS et DFS utilisent-ils ?
+
+156
+00:14:52,927 --> 00:14:56,535
+Laquelle garantit le plus court chemin et pourquoi ?
+
+157
+00:14:56,535 --> 00:15:01,347
+Que se passe-t-il si l’on oublie de marquer les états vus ?
+
+158
+00:15:01,347 --> 00:15:06,560
+Proposez enfin une heuristique pour sortir d’un labyrinthe dont on connaît la sortie.
+
+159
+00:15:08,560 --> 00:15:18,409
+Pour la prochaine séance, le chapitre trois traitera la représentation des connaissances et le raisonnement : faits, règles si alors et systèmes experts.
+
+160
+00:15:18,409 --> 00:15:27,830
+Travaillez personnellement l’exercice trois dans l’autre sens, d’Abobo à Port-Bouët, avec BFS puis DFS, et suivez le chapitre deux d’Elements of AI.
+
+161
+00:15:27,830 --> 00:15:32,540
+Les références sont Russell et Norvig, ainsi que Elements of AI.
