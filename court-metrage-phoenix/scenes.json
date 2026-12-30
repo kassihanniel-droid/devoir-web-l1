@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ouverture",
+    "title": "Phoenix, trouver son chemin",
+    "subtitle": "Agents intelligents et résolution de problèmes",
+    "narration": "Bienvenue dans Phoenix, un court métrage pour comprendre comment une machine trouve son chemin. Nous suivons un agent qui doit aller de Yopougon à Treichville, en Abidjan. Pour y arriver, il devra percevoir, décider, agir, puis recommencer."
+  },
+  {
+    "id": "agent",
+    "title": "L’agent : percevoir, décider, agir",
+    "subtitle": "Une boucle qui se répète jusqu’au but",
+    "narration": "Un agent est une entité qui perçoit son environnement et agit dessus pour atteindre un but. Imaginez un chauffeur de taxi : il regarde la route avec ses capteurs, choisit une direction, puis tourne le volant avec ses actionneurs. Une fois la route modifiée, il perçoit de nouveau. Cette boucle se répète jusqu’à l’arrivée. Un agent n’est donc pas forcément un robot : un filtre anti-spam est aussi un agent, puisque son environnement est numérique."
+  },
+  {
+    "id": "formulation",
+    "title": "Formuler le problème",
+    "subtitle": "Cinq éléments avant de chercher",
+    "narration": "Pour résoudre un problème, il faut d’abord le formuler avec cinq éléments. L’état est une photo du problème à un instant donné. L’état initial est le point de départ. Les actions sont les déplacements possibles. Le test de but vérifie si l’on est arrivé. Enfin, le coût mesure le prix ou la durée d’une action. Ici, chaque trajet entre deux communes coûte un."
+  },
+  {
+    "id": "etats",
+    "title": "L’espace des états",
+    "subtitle": "Résoudre, c’est chercher un chemin",
+    "narration": "Ces communes et ces routes forment un graphe. Les communes sont les sommets, les routes sont les arêtes. En reliant toutes les situations possibles, on obtient l’espace des états. Résoudre le problème, c’est alors chercher un chemin de l’état initial à un état but. Pour le taquin trois fois trois, cet espace contient cent quatre-vingt et un mille quatre cent quarante états : impossible de tout dessiner."
+  },
+  {
+    "id": "bfs",
+    "title": "BFS : explorer en largeur",
+    "subtitle": "Niveau par niveau, comme les ronds dans l’eau",
+    "narration": "BFS, l’exploration en largeur, avance comme les ronds dans l’eau. Il utilise une file : le premier arrivé est le premier servi. On explore d’abord les voisins de Yopougon, puis les voisins des voisins, niveau par niveau. Dans notre exemple, BFS trouve Yopougon, Attécoubé, Adjamé, Plateau, Treichville : quatre trajets. Parce qu’il explore du plus proche au plus lointain, BFS garantit un chemin le plus court en nombre d’actions."
+  },
+  {
+    "id": "dfs",
+    "title": "DFS : explorer en profondeur",
+    "subtitle": "Avancer, rencontrer une impasse, revenir en arrière",
+    "narration": "DFS fait l'inverse : il s'enfonce le plus loin possible, comme dans un labyrinthe. Il utilise une pile : le dernier entré est le premier sorti. S'il rencontre une impasse, il revient en arrière et essaie une autre branche. Ici, Abobo et Port-Bouët sont des impasses. DFS finit par atteindre Treichville par Marcory, mais son chemin fait cinq trajets. Il a trouvé un chemin, pas nécessairement le plus court."
+  },
+  {
+    "id": "comparaison",
+    "title": "BFS ou DFS ?",
+    "subtitle": "Chemin, mémoire et garantie",
+    "narration": "Le choix dépend de ce que l'on cherche. BFS demande plus de mémoire, car il retient tout un niveau en attente, mais garantit le plus court chemin. DFS ne retient que le chemin en cours, donc utilise moins de mémoire, sans garantir la solution optimale. Dans les deux cas, il ne faut pas oublier de marquer les états déjà vus, sinon l'exploration tourne en rond."
+  },
+  {
+    "id": "heuristique",
+    "title": "L’heuristique : un indice, pas une certitude",
+    "subtitle": "Guider la recherche quand les possibilités explosent",
+    "narration": "Quand l'espace des états devient immense, explorer à l'aveugle ne passe plus à l'échelle. C'est l'explosion combinatoire. Une heuristique est une estimation rapide de la distance jusqu'au but. Par exemple, la distance à vol d'oiseau entre Adjamé et Treichville indique une direction probable, sans garantir la bonne route. L'algorithme A étoile combine le coût déjà parcouru et cette estimation pour guider le choix."
+  },
+  {
+    "id": "conclusion",
+    "title": "À vous de tracer votre chemin",
+    "subtitle": "Percevoir · Formuler · Explorer · Guider",
+    "narration": "Retenez l'essentiel : un agent perçoit, décide et agit. Un problème se décrit avec cinq éléments. BFS explore en largeur et garantit le plus court chemin ; DFS explore en profondeur et utilise moins de mémoire. Enfin, une heuristique guide la recherche quand les possibilités deviennent trop nombreuses. Maintenant, à vous de tracer votre propre chemin."
+  }
+]

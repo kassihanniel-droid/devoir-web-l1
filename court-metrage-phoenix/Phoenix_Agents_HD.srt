@@ -1,0 +1,179 @@
+1
+00:00:00,600 --> 00:00:06,976
+Bienvenue dans Phoenix, un court métrage pour comprendre comment une machine trouve son chemin.
+
+2
+00:00:06,976 --> 00:00:12,896
+Nous suivons un agent qui doit aller de Yopougon à Treichville, en Abidjan.
+
+3
+00:00:12,896 --> 00:00:17,450
+Pour y arriver, il devra percevoir, décider, agir, puis recommencer.
+
+4
+00:00:19,450 --> 00:00:25,507
+Un agent est une entité qui perçoit son environnement et agit dessus pour atteindre un but.
+
+5
+00:00:25,507 --> 00:00:34,213
+Imaginez un chauffeur de taxi : il regarde la route avec ses capteurs, choisit une direction, puis tourne le volant avec ses actionneurs.
+
+6
+00:00:34,213 --> 00:00:37,620
+Une fois la route modifiée, il perçoit de nouveau.
+
+7
+00:00:37,620 --> 00:00:39,891
+Cette boucle se répète jusqu’à l’arrivée.
+
+8
+00:00:39,891 --> 00:00:47,840
+Un agent n’est donc pas forcément un robot : un filtre anti-spam est aussi un agent, puisque son environnement est numérique.
+
+9
+00:00:49,840 --> 00:00:54,764
+Pour résoudre un problème, il faut d’abord le formuler avec cinq éléments.
+
+10
+00:00:54,764 --> 00:00:58,867
+L’état est une photo du problème à un instant donné.
+
+11
+00:00:58,867 --> 00:01:01,739
+L’état initial est le point de départ.
+
+12
+00:01:01,739 --> 00:01:04,201
+Les actions sont les déplacements possibles.
+
+13
+00:01:04,201 --> 00:01:07,894
+Le test de but vérifie si l’on est arrivé.
+
+14
+00:01:07,894 --> 00:01:12,407
+Enfin, le coût mesure le prix ou la durée d’une action.
+
+15
+00:01:12,407 --> 00:01:15,690
+Ici, chaque trajet entre deux communes coûte un.
+
+16
+00:01:17,690 --> 00:01:20,639
+Ces communes et ces routes forment un graphe.
+
+17
+00:01:20,639 --> 00:01:24,326
+Les communes sont les sommets, les routes sont les arêtes.
+
+18
+00:01:24,326 --> 00:01:28,381
+En reliant toutes les situations possibles, on obtient l’espace des états.
+
+19
+00:01:28,381 --> 00:01:33,911
+Résoudre le problème, c’est alors chercher un chemin de l’état initial à un état but.
+
+20
+00:01:33,911 --> 00:01:42,390
+Pour le taquin trois fois trois, cet espace contient cent quatre-vingt et un mille quatre cent quarante états : impossible de tout dessiner.
+
+21
+00:01:44,390 --> 00:01:48,825
+BFS, l’exploration en largeur, avance comme les ronds dans l’eau.
+
+22
+00:01:48,825 --> 00:01:54,147
+Il utilise une file : le premier arrivé est le premier servi.
+
+23
+00:01:54,147 --> 00:02:00,799
+On explore d’abord les voisins de Yopougon, puis les voisins des voisins, niveau par niveau.
+
+24
+00:02:00,799 --> 00:02:06,564
+Dans notre exemple, BFS trouve Yopougon, Attécoubé, Adjamé, Plateau, Treichville : quatre trajets.
+
+25
+00:02:06,564 --> 00:02:14,990
+Parce qu’il explore du plus proche au plus lointain, BFS garantit un chemin le plus court en nombre d’actions.
+
+26
+00:02:16,990 --> 00:02:22,902
+DFS fait l'inverse : il s'enfonce le plus loin possible, comme dans un labyrinthe.
+
+27
+00:02:22,902 --> 00:02:27,970
+Il utilise une pile : le dernier entré est le premier sorti.
+
+28
+00:02:27,970 --> 00:02:33,460
+S'il rencontre une impasse, il revient en arrière et essaie une autre branche.
+
+29
+00:02:33,460 --> 00:02:36,417
+Ici, Abobo et Port-Bouët sont des impasses.
+
+30
+00:02:36,417 --> 00:02:41,907
+DFS finit par atteindre Treichville par Marcory, mais son chemin fait cinq trajets.
+
+31
+00:02:41,907 --> 00:02:46,130
+Il a trouvé un chemin, pas nécessairement le plus court.
+
+32
+00:02:48,130 --> 00:02:50,924
+Le choix dépend de ce que l'on cherche.
+
+33
+00:02:50,924 --> 00:02:57,559
+BFS demande plus de mémoire, car il retient tout un niveau en attente, mais garantit le plus court chemin.
+
+34
+00:02:57,559 --> 00:03:03,845
+DFS ne retient que le chemin en cours, donc utilise moins de mémoire, sans garantir la solution optimale.
+
+35
+00:03:03,845 --> 00:03:10,830
+Dans les deux cas, il ne faut pas oublier de marquer les états déjà vus, sinon l'exploration tourne en rond.
+
+36
+00:03:12,830 --> 00:03:18,697
+Quand l'espace des états devient immense, explorer à l'aveugle ne passe plus à l'échelle.
+
+37
+00:03:18,697 --> 00:03:19,954
+C'est l'explosion combinatoire.
+
+38
+00:03:19,954 --> 00:03:24,563
+Une heuristique est une estimation rapide de la distance jusqu'au but.
+
+39
+00:03:24,563 --> 00:03:32,944
+Par exemple, la distance à vol d'oiseau entre Adjamé et Treichville indique une direction probable, sans garantir la bonne route.
+
+40
+00:03:32,944 --> 00:03:39,230
+L'algorithme A étoile combine le coût déjà parcouru et cette estimation pour guider le choix.
+
+41
+00:03:41,230 --> 00:03:45,214
+Retenez l'essentiel : un agent perçoit, décide et agit.
+
+42
+00:03:45,214 --> 00:03:48,313
+Un problème se décrit avec cinq éléments.
+
+43
+00:03:48,313 --> 00:03:57,166
+BFS explore en largeur et garantit le plus court chemin ; DFS explore en profondeur et utilise moins de mémoire.
+
+44
+00:03:57,166 --> 00:04:02,479
+Enfin, une heuristique guide la recherche quand les possibilités deviennent trop nombreuses.
+
+45
+00:04:02,479 --> 00:04:06,020
+Maintenant, à vous de tracer votre propre chemin.
